@@ -1,0 +1,19 @@
+# Open issues at time of incident
+# These would appear as GitHub Issues in the real repo.
+# For the demo, create these as actual GitHub Issues after pushing.
+
+Issue #1 (open): P1 — All card payments failing with 500 after v4.8.1 deployment
+  Body: Since 10:05 UTC all EU card payments return HTTP 500.
+  tax_quote_id=null in every error log. Revenue impact: ~€14k/min.
+  Immediate action: considering rollback of v4.8.1.
+
+Issue #2 (open): tax-service OOM crash at 10:05 UTC — needs post-mortem
+  Body: tax-service pod in eu-west-1 hit OOM at 10:04:30 UTC and became
+  unresponsive. This cascaded into checkout-api failures.
+  Memory pressure started ~09:54 UTC after checkout-api deployment restart
+  caused a request spike.
+
+Issue #3 (open): Missing null-guard in PaymentOrchestrator.calculate_total() — PR #2847
+  Body: The v4.8.0 null-guard for tax_quote was accidentally removed in PR #2847.
+  Needs to be re-added with proper TaxServiceUnavailableError handling.
+  Fix: wrap tax_quote.total_amount() with null check and fallback strategy.

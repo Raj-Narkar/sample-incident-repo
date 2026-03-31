@@ -1,0 +1,12 @@
+2026-03-25T14:30:00Z deploy INFO  tax-service v2.3.0 deployed region=eu-west-1 deployer=platform-bot
+2026-03-25T14:30:45Z deploy INFO  tax-service v2.3.0 health check passed
+2026-03-25T18:00:00Z deploy INFO  order-events-pipeline v3.6.2 deployed region=eu-west-1 schema_changes=none
+2026-03-26T07:15:00Z deploy INFO  kafka broker kb-2 failover executed leader_rebalance=312_partitions
+2026-03-26T07:20:00Z deploy INFO  order-sync consumer group rebalanced via kafka-reassign-partitions
+2026-03-26T09:52:01Z deploy INFO  checkout-api v4.8.1 deployment started deployer=commerce-release-bot pr=2847
+2026-03-26T09:52:08Z deploy INFO  checkout-api v4.8.1 drain started pod_count=6
+2026-03-26T09:52:38Z deploy INFO  checkout-api v4.8.1 pods replaced rollout=complete
+2026-03-26T09:52:41Z deploy INFO  checkout-api v4.8.1 db migrations applied count=2
+2026-03-26T09:52:42Z deploy INFO  checkout-api v4.8.1 health check passed — deployment complete
+2026-03-26T10:08:05Z deploy WARN  rollback initiated for checkout-api v4.8.1 -> v4.8.0 reason=P1_incident
+2026-03-26T10:10:12Z deploy INFO  checkout-api v4.8.0 rollback complete health_check=passed

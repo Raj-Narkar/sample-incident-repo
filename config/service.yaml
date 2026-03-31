@@ -1,0 +1,41 @@
+# checkout-api service configuration
+# Release: v4.8.1  |  Deployed: 2026-03-26T09:52:38Z
+
+service:
+  name: checkout-api
+  version: v4.8.1
+  region: eu-west-1
+  environment: prod
+
+dependencies:
+  tax_service:
+    host: tax-service.prod:8080
+    timeout_ms: 5000
+    max_retries: 3
+    # KNOWN ISSUE: no circuit breaker configured — timeout exhausts all retries
+    # before returning null to caller (see payment_orchestrator.py line 142)
+    circuit_breaker_enabled: false
+
+  payment_gateway:
+    provider: stripe
+    host: api.stripe.com
+    timeout_ms: 10000
+
+  orders_db:
+    host: orders-db.prod
+    pool_size: 20
+    connection_timeout_ms: 3000
+
+error_handling:
+  # BUG v4.8.1: null_tax_quote_fallback was set to "raise" but
+  # the null-guard was removed from PaymentOrchestrator.calculate_total()
+  # This causes unhandled AttributeError on tax-service failure.
+  # v4.8.0 behaviour was: null_tax_quote_fallback: "use_cached"
+  null_tax_quote_fallback: raise   # ← regression introduced in PR #2847
+
+monitoring:
+  health_endpoint: /health
+  metrics_endpoint: /metrics
+  alert_thresholds:
+    error_rate_pct: 5
+    latency_p99_ms: 2000

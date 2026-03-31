@@ -1,0 +1,22 @@
+2026-03-26T07:15:00Z tax-service INFO  kafka broker failover detected broker=kb-2 region=eu-west-1
+2026-03-26T07:15:12Z tax-service INFO  rebalancing regional cache after kafka event
+2026-03-26T07:16:00Z tax-service INFO  cache rebuild complete entries=84200
+2026-03-26T08:00:00Z tax-service INFO  health check ok uptime=27600s
+2026-03-26T09:00:00Z tax-service INFO  health check ok request_rate=412/min
+2026-03-26T09:52:42Z tax-service INFO  received traffic spike after checkout-api restart request_rate=620/min
+2026-03-26T09:54:00Z tax-service WARN  memory pressure detected heap_used_pct=81
+2026-03-26T09:57:00Z tax-service WARN  memory pressure increasing heap_used_pct=88
+2026-03-26T10:00:00Z tax-service WARN  gc pause duration_ms=1840 — latency impact possible
+2026-03-26T10:02:00Z tax-service WARN  heap_used_pct=94 approaching OOM threshold
+2026-03-26T10:04:30Z tax-service ERROR OOM condition imminent — dropping non-critical cache
+2026-03-26T10:04:55Z tax-service ERROR worker pool exhausted — queuing requests queue_depth=840
+2026-03-26T10:05:00Z tax-service ERROR request queue overflow — rejecting new requests
+2026-03-26T10:05:01Z tax-service ERROR timeout serving GET /v1/tax/quote region=EU timeout_ms=5000
+2026-03-26T10:05:03Z tax-service ERROR timeout serving GET /v1/tax/quote region=EU timeout_ms=5000
+2026-03-26T10:05:06Z tax-service ERROR fatal: all worker threads blocked — service unresponsive
+2026-03-26T10:05:06Z tax-service ERROR health check FAILED status=down
+2026-03-26T10:05:10Z tax-service ERROR connection refused — port 8080 not accepting connections
+2026-03-26T10:06:01Z tax-service ERROR connection refused host=tax-service.prod:8080 all_retries_exhausted=true
+2026-03-26T10:08:00Z tax-service ERROR service crash detected — restarting pod tax-service-eu-7d9b4
+2026-03-26T10:09:30Z tax-service INFO  pod restarted — warming up cache
+2026-03-26T10:10:45Z tax-service INFO  health check passed — service recovered

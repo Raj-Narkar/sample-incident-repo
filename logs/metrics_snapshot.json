@@ -1,0 +1,36 @@
+{
+  "captured_at": "2026-03-26T10:08:00Z",
+  "service": "checkout-api",
+  "environment": "prod",
+  "region": "eu-west-1",
+  "release": "v4.8.1",
+  "metrics": {
+    "payment_error_rate_pct": 97,
+    "payment_success_rate_pct": 3,
+    "checkout_throughput_rps": 0,
+    "tax_service_timeout_count_per_min": 42,
+    "tax_service_connection_refused_count": 18,
+    "latency_p99_ms": 5180,
+    "latency_p50_ms": 4990,
+    "revenue_blocked_eur_since_10_05": 28400,
+    "healthy_payment_count_since_incident": 0,
+    "circuit_breaker_state": "OPEN",
+    "pod_restarts": 0,
+    "cpu_usage_pct": 12,
+    "memory_usage_pct": 43
+  },
+  "tax_service_metrics": {
+    "heap_used_pct": 97,
+    "worker_threads_active": 0,
+    "worker_threads_blocked": 32,
+    "request_queue_depth": 0,
+    "status": "crashed",
+    "oom_events_last_hour": 1
+  },
+  "anomaly_flags": [
+    "payment_error_rate crossed 95% threshold at 10:05:14 UTC",
+    "tax_service_connection_refused spike at 10:06:01 UTC",
+    "checkout_throughput dropped to 0 RPS at 10:05:14 UTC",
+    "tax_service OOM condition detected at 10:04:30 UTC"
+  ]
+}
